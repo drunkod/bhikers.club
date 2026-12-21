@@ -7,6 +7,14 @@ for tool in git java clojure flutter dart python3; do command -v "$tool" >/dev/n
 test -n "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}" || { echo "Android SDK is not configured" >&2; exit 69; }
 root=$(git rev-parse --show-toplevel); cd "$root"
 sha=$(git rev-parse --verify HEAD)
+# Informational check only. An offline build or a release-index outage stays usable.
+if [[ "${BHIKERS_SKIP_VERSION_CHECK:-0}" != 1 ]]; then
+  mkdir -p build/map-parity-artifacts
+  if ! python3 -B tool/map_parity/check_toolchain.py "$engine" >build/map-parity-artifacts/toolchain-versions.json; then
+    echo 'Could not produce official release comparison; continuing with branch pins' >&2
+    rm -f build/map-parity-artifacts/toolchain-versions.json
+  fi
+fi
 test -f lib/main.dart && test -f assets/map_parity/data/scenes.json
 case "$engine" in
   comaps) test -f lib/community_map/comaps_community_map.dart; python3 tool/map_parity/stage_comaps.py; python3 tool/map_parity/stage_comaps.py --check
