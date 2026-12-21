@@ -1,0 +1,50 @@
+# Inert example until explicitly enabled. Never run this by publishing branches.
+name: Bhikers map parity — Android candidates only
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/feat/map-comaps' || github.ref == 'refs/heads/feat/map-maplibre'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Pinned tools into this job only
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/bhikers-tools"; mkdir -p "$T"; cd "$T"
+          git clone --quiet --depth 1 --branch 3.38.3 https://github.com/flutter/flutter.git flutter
+          test "$(git -C flutter rev-parse HEAD)" = 19074d12f7eaf6a8180cd4036a430c1d76de904e
+          curl --fail --location --retry 3 'https://download.clojure.org/install/clojure-tools-1.12.3.1577.tar.gz' -o clojure.tgz
+          echo 'bbf8513ae88b9873e9781ae86adcb560b81209c66fe94cbe72428af39b1ebacc  clojure.tgz' | sha256sum -c -
+          tar xzf clojure.tgz
+          p="$T/clojure"; mkdir -p "$p/bin" "$p/libexec"
+          cp clojure-tools/{deps.edn,tools.edn,example-deps.edn} "$p/"
+          cp clojure-tools/{clojure-tools-*.jar,exec.jar} "$p/libexec/"
+          sed "s|PREFIX|$p|g" clojure-tools/clojure > "$p/bin/clojure"
+          chmod +x "$p/bin/clojure"
+          printf '%s\n' "$p/bin" "$T/flutter/bin" "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          printf 'JAVA_HOME=%s\n' "$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          test -d "$ANDROID_HOME"; df -h "$RUNNER_TEMP"
+      - name: Compile real app, test and package without production signing
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$GITHUB_REF_NAME" in
+            feat/map-comaps) engine=comaps;;
+            feat/map-maplibre) engine=maplibre;;
+            *) exit 64;;
+          esac
+          bash tool/map_parity/build_candidate.sh "$engine" debug
+      - name: Retain QA APK and SHA manifest, not a Release
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bhikers-map-parity-${{ github.sha }}
+          path: build/map-parity-artifacts/*
+          if-no-files-found: error
+          retention-days: 7

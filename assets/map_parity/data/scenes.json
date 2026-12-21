@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "viewport": {
+    "widthDp": 390,
+    "heightDp": 844,
+    "devicePixelRatio": 1
+  },
+  "center": [
+    61.40259,
+    55.160026
+  ],
+  "bearing": 0,
+  "pitch": 0,
+  "locale": "ru",
+  "scenes": [
+    {
+      "id": "base",
+      "leafletZoom": 10,
+      "visibleLayerIds": [
+        "districts"
+      ],
+      "selectedFeatureId": null,
+      "dataState": "ready",
+      "showPersonal": false,
+      "expected": {
+        "sourceFeatureIds": [
+          "district-01"
+        ],
+        "countByGeometry": {
+          "Polygon": 1
+        },
+        "countByLayer": {
+          "districts": 1
+        },
+        "trackIds": [],
+        "mapData": "basemap"
+      }
+    },
+    {
+      "id": "menu",
+      "leafletZoom": 10,
+      "visibleLayerIds": [
+        "districts"
+      ],
+      "selectedFeatureId": null,
+      "dataState": "ready",
+      "showPersonal": false,
+      "openControl": "layers",
+      "expected": {
+        "sourceFeatureIds": [
+          "district-01"
+        ],
+        "countByGeometry": {
+          "Polygon": 1
+        },
+        "countByLayer": {
+          "districts": 1
+        },
+        "trackIds": [],
+        "mapData": "basemap"
+      }
+    },
+    {
+      "id": "cluster",
+      "leafletZoom": 14,
+      "visibleLayerIds": [
+        "meetups"
+      ],
+      "selectedFeatureId": null,
+      "dataState": "ready",
+      "showPersonal": false,
+      "expectedClusterMemberIds": [
+        "meetup-01",
+        "meetup-02",
+        "meetup-03"
+      ],
+      "expected": {
+        "sourceFeatureIds": [
+          "meetup-01",
+          "meetup-02",
+          "meetup-03"
+        ],
+        "countByGeometry": {
+          "Point": 3
+        },
+        "countByLayer": {
+          "meetups": 3
+        },
+        "trackIds": [],
+        "mapData": "basemap",
+        "renderedSymbols": {
+          "pointMarkers": 0,
+          "clusterBadges": 1,
+          "clusterCounts": [
+            3
+          ]
+        }
+      }
+    },
+    {
+      "id": "unclustered",
+      "leafletZoom": 16,
+      "visibleLayerIds": [
+        "meetups"
+      ],
+      "selectedFeatureId": null,
+      "dataState": "ready",
+      "showPersonal": false,
+      "expected": {
+        "sourceFeatureIds": [
+          "meetup-01",
+          "meetup-02",
+          "meetup-03"
+        ],
+        "countByGeometry": {
+          "Point": 3
+        },
+        "countByLayer": {
+          "meetups": 3
+        },
+        "trackIds": [],
+        "mapData": "basemap",
+        "renderedSymbols": {
+          "pointMarkers": 3,
+          "clusterBadges": 0
+        }
+      }
+    },
+    {
+      "id": "card",
+      "leafletZoom": 17,
+      "visibleLayerIds": [
+        "meetups"
+      ],
+      "selectedFeatureId": "meetup-02",
+      "dataState": "ready",
+      "showPersonal": false,
+      "expected": {
+        "sourceFeatureIds": [
+          "meetup-01",
+          "meetup-02",
+          "meetup-03"
+        ],
+        "countByGeometry": {
+          "Point": 3
+        },
+        "countByLayer": {
+          "meetups": 3
+        },
+        "trackIds": [],
+        "mapData": "basemap",
+        "renderedSymbols": {
+          "pointMarkers": 3,
+          "clusterBadges": 0
+        }
+      }
+    },
+    {
+      "id": "routes",
+      "leafletZoom": 14,
+      "visibleLayerIds": [
+        "cycleways",
+        "beginner",
+        "amateur",
+        "userRoutes"
+      ],
+      "selectedFeatureId": null,
+      "dataState": "ready",
+      "showPersonal": false,
+      "expected": {
+        "sourceFeatureIds": [
+          "cycleway-01",
+          "beginner-01",
+          "amateur-01",
+          "route-01"
+        ],
+        "countByGeometry": {
+          "LineString": 4
+        },
+        "countByLayer": {
+          "cycleways": 1,
+          "beginner": 1,
+          "amateur": 1,
+          "userRoutes": 1
+        },
+        "trackIds": [
+          "cycleway-01",
+          "beginner-01",
+          "amateur-01",
+          "route-01"
+        ],
+        "mapData": "basemap"
+      }
+    },
+    {
+      "id": "new-route",
+      "leafletZoom": 14,
+      "visibleLayerIds": [
+        "userRoutes"
+      ],
+      "selectedFeatureId": null,
+      "dataState": "ready",
+      "showPersonal": false,
+      "openControl": "route-form",
+      "draftLine": [
+        [
+          61.39659,
+          55.157026
+        ],
+        [
+          61.40059,
+          55.162026
+        ],
+        [
+          61.40359,
+          55.163526
+        ]
+      ],
+      "purpose": "park",
+      "frequency": "week",
+      "expected": {
+        "sourceFeatureIds": [
+          "route-01"
+        ],
+        "countByGeometry": {
+          "LineString": 1
+        },
+        "countByLayer": {
+          "userRoutes": 1
+        },
+        "trackIds": [
+          "route-01"
+        ],
+        "mapData": "basemap"
+      }
+    },
+    {
+      "id": "personal",
+      "leafletZoom": 14,
+      "visibleLayerIds": [
+        "cycleways"
+      ],
+      "selectedFeatureId": null,
+      "dataState": "ready",
+      "showPersonal": true,
+      "expected": {
+        "sourceFeatureIds": [
+          "cycleway-01",
+          "personal-line-01"
+        ],
+        "countByGeometry": {
+          "LineString": 2
+        },
+        "countByLayer": {
+          "cycleways": 1,
+          "drawings": 1
+        },
+        "trackIds": [
+          "cycleway-01",
+          "personal-line-01"
+        ],
+        "mapData": "basemap"
+      }
+    },
+    {
+      "id": "empty",
+      "leafletZoom": 14,
+      "visibleLayerIds": [],
+      "selectedFeatureId": null,
+      "dataState": "empty",
+      "showPersonal": false,
+      "expected": {
+        "sourceFeatureIds": [],
+        "countByGeometry": {},
+        "countByLayer": {},
+        "trackIds": [],
+        "mapData": "basemap"
+      }
+    },
+    {
+      "id": "offline",
+      "leafletZoom": 14,
+      "visibleLayerIds": [
+        "meetups",
+        "userRoutes"
+      ],
+      "selectedFeatureId": null,
+      "dataState": "offlineCached",
+      "showPersonal": false,
+      "expected": {
+        "sourceFeatureIds": [
+          "meetup-01",
+          "meetup-02",
+          "meetup-03",
+          "route-01"
+        ],
+        "countByGeometry": {
+          "Point": 3,
+          "LineString": 1
+        },
+        "countByLayer": {
+          "meetups": 3,
+          "userRoutes": 1
+        },
+        "trackIds": [
+          "route-01"
+        ],
+        "mapData": "local-basemap"
+      }
+    },
+    {
+      "id": "error",
+      "leafletZoom": 14,
+      "visibleLayerIds": [],
+      "selectedFeatureId": null,
+      "dataState": "error",
+      "showPersonal": false,
+      "expected": {
+        "sourceFeatureIds": [],
+        "countByGeometry": {},
+        "countByLayer": {},
+        "trackIds": [],
+        "mapData": "error"
+      }
+    }
+  ],
+  "contract": {
+    "coordinates": "WGS84 [lon,lat]",
+    "featureFields": [
+      "id",
+      "geometry.type",
+      "geometry.coordinates",
+      "properties.layerId",
+      "properties.title",
+      "properties.summary",
+      "properties.appearanceScope",
+      "properties.synthetic"
+    ],
+    "geometryFrom": "chelyabinsk.geojson or personal.geojson by exact id; preserve vertex order. All rendered layers must track the map on pan and zoom.",
+    "clusterRule": "Only Point features in enabled layers. For the 3-meetup scene expect one badge (3) at Leaflet z14 / no cluster at z16. Threshold uses equivalent meters per pixel, not the SDK numeric zoom.",
+    "countsMeaning": "Count source features after filters. Rendered symbols/labels are a separate measurement, not equivalent to feature count. Empty means overlays empty, not basemap missing. Error is a simulated fixture read failure, not the same state as no POI.",
+    "measure": "Record expected and observed separately in reference/CoMaps/MapLibre; missing evidence is missing, never a pass."
+  }
+}

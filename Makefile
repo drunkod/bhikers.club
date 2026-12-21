@@ -2,6 +2,7 @@
 GIT_COMMIT := $(shell git rev-parse --short HEAD)
 GIT_BRANCH := $(shell git rev-parse --abbrev-ref HEAD)
 REPO_URL := "https://github.com/drunkod/bhikers.club"
+
 # Extract owner and repo name
 repo_path := $(shell echo $(REPO_URL) | sed -E 's|https://github.com/([^/]+)/([^/]+).*|\1/\2|')
 # Build GitHub API URL for latest release
@@ -33,14 +34,14 @@ test: ## Run tests
 	clj -M:test:cljd test
 
 run: ## Run app on device with logs (clj -M:cljd flutter)
-	export LIBS_VERSION=v0.0.35 && clj -M:cljd flutter
+	clj -M:cljd flutter
 # run: ## Run app for cloud ide on device with logs (usage: make run DEVICE=emulator-5554)
 # 	clj -M:cljd flutter -d $(DEVICE)
 compile: ## Compile ClojureDart code
 	clj -M:cljd compile
 
 apk: compile ## Build debug APK
-	export LIBS_VERSION=v0.0.35 && flutter build apk \
+	flutter build apk \
              --debug --pub --suppress-analytics \
              --target-platform android-arm,android-arm64
 
@@ -176,3 +177,10 @@ release-delete: ## Delete a release tag (usage: make release-delete VERSION=1.0.
 	else \
 		echo "Cancelled"; \
 	fi
+
+.PHONY: apk-comaps-parity
+apk-comaps-parity: ## Build the prepared, arm64-only Android candidate
+	@test -f ../READY.json && test -f "$(AGUS_MAPS_HOME)/android/prebuilt/arm64-v8a/libagus_maps_flutter.so" || { echo "First prepare a fresh build directory per docs/map-parity/comaps.md."; exit 2; }
+	flutter pub get
+	clojure -M:cljd compile
+	flutter build apk --debug --no-pub --suppress-analytics --target-platform android-arm64

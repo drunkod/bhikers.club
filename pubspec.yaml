@@ -51,8 +51,8 @@ dependencies:
   maps_launcher: ^3.0.0+1
   agus_maps_flutter:
     git:
-      url: https://github.com/bangonkali/agus-maps-flutter
-      ref: v0.0.35
+      url: https://github.com/agus-works/agus-maps-flutter
+      ref: fd5a795ce1435eb8a6a91ff6f47886ebe9cf7d3b
   fuzzywuzzy: ^1.1.6
   connectivity_plus: ^6.1.4
   storage_space: ^1.2.0
@@ -93,9 +93,12 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - src/resources/langs/
+    - src/resources/community_map/icons/
     - src/resources/icons/symbols/amenity/
     - src/resources/icons/symbols/shop/
     - src/resources/icons/symbols/tourism/
+    - assets/map_parity/data/
+    - assets/comaps_parity/
     - assets/maps/World.mwm
     - assets/maps/WorldCoasts.mwm
     - assets/maps/icudt75l.dat

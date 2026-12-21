@@ -48,7 +48,7 @@
             file (io/File path)]
         (when-not (storage/is-downloaded mwm-storage map-name)
           (await (storage/upsert mwm-storage
-                                 (storage/MwmMetadata
+                                 (agus/MwmMetadata
                                   .regionName map-name
                                   .snapshotVersion "bundled"
                                   .fileSize (await (.length file))

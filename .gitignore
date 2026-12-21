@@ -62,3 +62,7 @@ google_service_account.json
 **/fastlane/test_output
 .aider*
 android/app/.cxx/
+
+# Local 79 MiB native map, verified and staged by tool/map_parity/stage_comaps.py
+/assets/comaps_parity/*.mwm
+/assets/comaps_parity/*.part
