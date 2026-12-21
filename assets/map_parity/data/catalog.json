@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "referenceSha": "90f89dba3ad13718119ead3791c0a5c7bbb06164",
+  "basemaps": [
+    {
+      "id": "osm",
+      "title": "Основная"
+    },
+    {
+      "id": "cycle",
+      "title": "Велосипедная"
+    },
+    {
+      "id": "topo",
+      "title": "Рельефная"
+    }
+  ],
+  "layers": [
+    {
+      "id": "online",
+      "title": "Онлайн",
+      "group": "На карте",
+      "referenceId": "now",
+      "geometry": "Point",
+      "cluster": true
+    },
+    {
+      "id": "meetups",
+      "title": "Встречи",
+      "group": "На карте",
+      "referenceId": "event",
+      "geometry": "Point",
+      "cluster": true
+    },
+    {
+      "id": "newcomers",
+      "title": "Новички",
+      "group": "На карте",
+      "referenceId": "users",
+      "geometry": "Point",
+      "cluster": true
+    },
+    {
+      "id": "parking",
+      "title": "Парковки",
+      "group": "На карте",
+      "referenceId": "park",
+      "geometry": "Point",
+      "cluster": true
+    },
+    {
+      "id": "workshops",
+      "title": "Мастерские",
+      "group": "На карте",
+      "referenceId": "master",
+      "geometry": "Point",
+      "cluster": true
+    },
+    {
+      "id": "shops",
+      "title": "Магазины",
+      "group": "На карте",
+      "referenceId": "shop",
+      "geometry": "Point",
+      "cluster": true
+    },
+    {
+      "id": "districts",
+      "title": "Районы города",
+      "group": "На карте",
+      "referenceId": "boroughs",
+      "geometry": "Polygon",
+      "cluster": false
+    },
+    {
+      "id": "cycleways",
+      "title": "Велодороги",
+      "group": "Маршруты",
+      "referenceId": "roadbike",
+      "geometry": "LineString",
+      "cluster": false
+    },
+    {
+      "id": "beginner",
+      "title": "Для новичков",
+      "group": "Маршруты",
+      "referenceId": "easyroute",
+      "geometry": "LineString",
+      "cluster": false
+    },
+    {
+      "id": "amateur",
+      "title": "Для любителей",
+      "group": "Маршруты",
+      "referenceId": "route",
+      "geometry": "LineString",
+      "cluster": false
+    },
+    {
+      "id": "userRoutes",
+      "title": "Добавить",
+      "group": "Маршруты",
+      "referenceId": "routes",
+      "geometry": "LineString",
+      "cluster": false
+    }
+  ],
+  "routePurpose": {
+    "study": "На учебу",
+    "work": "На работу",
+    "shop": "В магазин",
+    "park": "В парк",
+    "cinema": "В кино",
+    "walk": "На прогулку",
+    "forest": "В лесной бор",
+    "beach": "На пляж",
+    "training": "На тренировку",
+    "other": "Другое"
+  },
+  "routeFrequency": {
+    "everyday": "Каждый день",
+    "week": "Пару раз в неделю",
+    "weekend": "Каждые выходные",
+    "month": "Пару раз в месяц"
+  },
+  "leafletZoom": {
+    "min": 1,
+    "initial": 10,
+    "max": 17,
+    "disableClusteringAt": 16,
+    "tileSize": 256
+  },
+  "synthetic": true
+}

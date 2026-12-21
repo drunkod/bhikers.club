@@ -1,0 +1,39 @@
+{
+  "pin": "028c18f713baecad011301ff7a69acc39bcc2ae7",
+  "style_stack": "Noto Sans Regular",
+  "pbf_internal_stack": "Sans Regular",
+  "license": {
+    "source": "https://github.com/protomaps/basemaps-assets/blob/028c18f713baecad011301ff7a69acc39bcc2ae7/fonts/OFL.txt",
+    "sha256": "7713cfc8e3c36d5ec4aa3d6cffe7500a1b3310f8a86d914b8ea09c2a9dee7c2d",
+    "bytes": 4374,
+    "id": "OFL-1.1",
+    "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts)"
+  },
+  "files": {
+    "0-255": {
+      "bytes": 76044,
+      "sha256": "62c6d49b15fa836eb6aa45e259c7ca6762f44b011b09e47776efbe4a6db1b397",
+      "decoded_glyphs": 195,
+      "path": "Noto Sans Regular/0-255.pbf",
+      "source": "https://github.com/protomaps/basemaps-assets/blob/028c18f713baecad011301ff7a69acc39bcc2ae7/fonts/Noto%20Sans%20Regular/0-255.pbf"
+    },
+    "1024-1279": {
+      "bytes": 125320,
+      "sha256": "302231023f7048d9694a7b3f3b737c8bc378f5af0175aed5bb4f2f3b6188919a",
+      "decoded_glyphs": 256,
+      "path": "Noto Sans Regular/1024-1279.pbf",
+      "source": "https://github.com/protomaps/basemaps-assets/blob/028c18f713baecad011301ff7a69acc39bcc2ae7/fonts/Noto%20Sans%20Regular/1024-1279.pbf"
+    },
+    "8448-8703": {
+      "bytes": 82014,
+      "sha256": "125b49cccfe95ac2f64b6bc2661871fba0081ff1b24f34c20bd29260b9351b57",
+      "decoded_glyphs": 163,
+      "path": "Noto Sans Regular/8448-8703.pbf",
+      "source": "https://github.com/protomaps/basemaps-assets/blob/028c18f713baecad011301ff7a69acc39bcc2ae7/fonts/Noto%20Sans%20Regular/8448-8703.pbf"
+    }
+  },
+  "pbf_bytes": 283378,
+  "verified": "three PBFs decoded, SDF bitmap extents and full modern Russian alphabet incl Ё/ё, ASCII Latin letters/digits, № and sample label glyphs verified",
+  "sample": "Челябинск / улица / проспект / площадь Революции / № 2 / Chelyabinsk",
+  "android_render": "NOT_RUN"
+}

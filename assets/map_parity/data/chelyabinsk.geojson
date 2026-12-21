@@ -1,0 +1,301 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "online-01",
+      "properties": {
+        "layerId": "online",
+        "title": "Демо: участник на связи",
+        "summary": "Тестовая точка, не геопозиция человека.",
+        "appearanceScope": "shared",
+        "synthetic": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          61.39459,
+          55.165026
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "meetup-01",
+      "properties": {
+        "layerId": "meetups",
+        "title": "Демо: встреча 1",
+        "summary": "Сбор демонстрационной группы. Тестовые данные.",
+        "appearanceScope": "shared",
+        "synthetic": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          61.40079,
+          55.159876
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "meetup-02",
+      "properties": {
+        "layerId": "meetups",
+        "title": "Демо: встреча 2",
+        "summary": "Сбор демонстрационной группы. Тестовые данные.",
+        "appearanceScope": "shared",
+        "synthetic": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          61.40259,
+          55.160126
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "meetup-03",
+      "properties": {
+        "layerId": "meetups",
+        "title": "Демо: встреча 3",
+        "summary": "Сбор демонстрационной группы. Тестовые данные.",
+        "appearanceScope": "shared",
+        "synthetic": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          61.40439,
+          55.159876
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "newcomer-01",
+      "properties": {
+        "layerId": "newcomers",
+        "title": "Демо: новый участник",
+        "summary": "Вымышленная тестовая точка.",
+        "appearanceScope": "shared",
+        "synthetic": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          61.41259,
+          55.163026
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "parking-01",
+      "properties": {
+        "layerId": "parking",
+        "title": "Демо: велопарковка",
+        "summary": "Шесть тестовых мест.",
+        "appearanceScope": "shared",
+        "synthetic": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          61.40959,
+          55.155026
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "workshop-01",
+      "properties": {
+        "layerId": "workshops",
+        "title": "Демо: мастерская",
+        "summary": "Тестовый пункт ремонта.",
+        "appearanceScope": "shared",
+        "synthetic": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          61.39459,
+          55.155026
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shop-01",
+      "properties": {
+        "layerId": "shops",
+        "title": "Демо: веломагазин",
+        "summary": "Вымышленный тестовый магазин.",
+        "appearanceScope": "shared",
+        "synthetic": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          61.40659,
+          55.165026
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cycleway-01",
+      "properties": {
+        "layerId": "cycleways",
+        "title": "Демо: велодорога",
+        "summary": "Синтетическая линия для сравнения карт.",
+        "appearanceScope": "shared",
+        "synthetic": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            61.39059,
+            55.158026
+          ],
+          [
+            61.39959,
+            55.157026
+          ],
+          [
+            61.41359,
+            55.159026
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "beginner-01",
+      "properties": {
+        "layerId": "beginner",
+        "title": "Демо: короткий круг",
+        "summary": "Синтетическая линия для сравнения карт.",
+        "appearanceScope": "shared",
+        "synthetic": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            61.39159,
+            55.162026
+          ],
+          [
+            61.39859,
+            55.164026
+          ],
+          [
+            61.40459,
+            55.163026
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "amateur-01",
+      "properties": {
+        "layerId": "amateur",
+        "title": "Демо: длинный круг",
+        "summary": "Синтетическая линия для сравнения карт.",
+        "appearanceScope": "shared",
+        "synthetic": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            61.40759,
+            55.156026
+          ],
+          [
+            61.41459,
+            55.162026
+          ],
+          [
+            61.40959,
+            55.167026
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "route-01",
+      "properties": {
+        "layerId": "userRoutes",
+        "title": "Демо: добавленный маршрут",
+        "summary": "Синтетическая линия для сравнения карт.",
+        "appearanceScope": "shared",
+        "synthetic": true,
+        "purpose": "park",
+        "frequency": "week"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            61.39459,
+            55.159026
+          ],
+          [
+            61.39859,
+            55.161026
+          ],
+          [
+            61.40559,
+            55.162026
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "district-01",
+      "properties": {
+        "layerId": "districts",
+        "title": "Демо: сектор A",
+        "summary": "Условная граница теста, не граница района.",
+        "appearanceScope": "shared",
+        "synthetic": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              61.39059,
+              55.152026
+            ],
+            [
+              61.41659,
+              55.152026
+            ],
+            [
+              61.41659,
+              55.169026
+            ],
+            [
+              61.39059,
+              55.169026
+            ],
+            [
+              61.39059,
+              55.152026
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

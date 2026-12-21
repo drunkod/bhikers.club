@@ -1,6 +1,7 @@
 (ns club.bhikers.main
   "Bhikers Club App by ParaSitid"
   (:require ["package:flutter/material.dart" :as m]
+            ["package:bhikers_club/maplibre_driver/community_map.dart" :as community]
             ["package:easy_localization/easy_localization.dart" :as l10n]
             ["package:easy_localization_loader/easy_localization_loader.dart" :as l10nassets]
             [club.bhikers.screens.aroundme :refer [around-me-screen]]
@@ -58,7 +59,8 @@
      .theme theme
      .routes (into {}
                    (keep (fn [[k v]] {k (fn ^m/Widget k [_] (v))}))
-                   {"/around-me" around-me-screen
+                   {"/around-me" (fn [] (community/MapLibreCommunityMap))
+                    "/around-me-classic" around-me-screen
                     "/enhance-gpx" enhance-gpx-screen
                     "/fall-detector" fall-detector-screen
                     "/settings" settings-screen})))))

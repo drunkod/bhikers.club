@@ -1,0 +1,9 @@
+Chelyabinsk centre, bounded Android QA basemap.
+Data © OpenStreetMap contributors (ODbL 1.0).
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+Prepared from OpenFreeMap with the OpenMapTiles schema.
+https://openfreemap.org/ · https://openmaptiles.org/
+Provider archive: https://btrfs.openfreemap.com/areas/planet/20261220_080001_pt/tiles.pmtiles
+The original OSM snapshot date is 2026-12-14.
+Reproducible extraction information: tool/map_parity/osm_extract/PROVENANCE.md.

@@ -1,0 +1,50 @@
+{
+  "bytes": 1039493,
+  "sha256": "97d6a8cbb8583e8217b53ac545e2e7ff090c046e98ebf8d12333b74e0d6dfb36",
+  "source": "https://btrfs.openfreemap.com/areas/planet/20261220_080001_pt/tiles.pmtiles",
+  "bbox": [
+    61.38,
+    55.136,
+    61.426,
+    55.184
+  ],
+  "center": [
+    61.40259,
+    55.160026
+  ],
+  "osm_date": "2026-12-14",
+  "tiles_per_zoom": {
+    "9": 1,
+    "10": 2,
+    "11": 2,
+    "12": 2,
+    "13": 6,
+    "14": 15
+  },
+  "tile_layer_feature_occurrences_including_overlap": {
+    "landcover": 2785,
+    "landuse": 3765,
+    "park": 38,
+    "place": 789,
+    "transportation": 4421,
+    "transportation_name": 720,
+    "water": 358,
+    "waterway": 155,
+    "building": 1313
+  },
+  "z14_centre_street_sample": [
+    "Красная улица",
+    "Красноармейская улица",
+    "Советская улица",
+    "Хлебная улица",
+    "площадь Искусств",
+    "площадь Революции",
+    "проспект Ленина",
+    "улица Васенко",
+    "улица Воровского",
+    "улица Елькина",
+    "улица Карла Либкнехта",
+    "улица Карла Маркса"
+  ],
+  "verified": "complete expected XYZ coverage and decoded all tile geometries using mapbox-vector-tile; no Android runtime or glyphs verified"
+}

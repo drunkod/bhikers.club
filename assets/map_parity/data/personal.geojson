@@ -1,0 +1,33 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "personal-line-01",
+      "properties": {
+        "layerId": "drawings",
+        "title": "Моя тестовая линия",
+        "summary": "Личный рисунок; не опубликованный маршрут.",
+        "appearanceScope": "local",
+        "synthetic": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            61.39659,
+            55.157026
+          ],
+          [
+            61.40059,
+            55.162026
+          ],
+          [
+            61.40359,
+            55.163526
+          ]
+        ]
+      }
+    }
+  ]
+}
