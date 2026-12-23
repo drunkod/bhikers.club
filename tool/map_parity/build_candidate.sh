@@ -57,13 +57,14 @@ fi
 python3 - "$dst" "$sha" "$engine" "$mode" <<'PY'
 from pathlib import Path
 import hashlib, json, sys, zipfile
+from urllib.parse import quote
 path, sha, engine, mode = Path(sys.argv[1]), *sys.argv[2:]
 with zipfile.ZipFile(path) as apk:
     names=apk.namelist()
     assert 'AndroidManifest.xml' in names and 'classes.dex' in names
     if engine == 'comaps':
         assert 'lib/arm64-v8a/libagus_maps_flutter.so' in names
-        region='assets/flutter_assets/assets/comaps_parity/Russia_Chelyabinsk Oblast.mwm'
+        region=quote('assets/flutter_assets/assets/comaps_parity/Russia_Chelyabinsk Oblast.mwm', safe='/')
         assert region in names and apk.getinfo(region).file_size == 83387864
         assert 'assets/flutter_assets/assets/comaps_data/fonts/unicode_blocks.txt' in names
     assert any(n.startswith('lib/arm64-v8a/') and n.endswith('.so') for n in names)

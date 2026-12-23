@@ -1,8 +1,9 @@
-import 'dart:io';
 import 'package:agus_maps_flutter/agus_maps_flutter.dart' as agus;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:bhikers_club/bhikers_map_parity.dart';
+import 'comaps_asset_extraction.dart';
 import 'community_map_shell.dart';
 import 'community_reference_frame.dart';
 import 'community_fixture_timeline.dart';
@@ -46,6 +47,7 @@ class _ComapsCommunityMapState extends State<ComapsCommunityMap> {
     _loading = true;
     try {
       final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+      final filesDirectory = await getApplicationSupportDirectory();
       // Registration is an engine action; merely copying a file does not register it.
       for (final (asset, bytes) in const [
         ('assets/maps/World.mwm', 53029018),
@@ -57,12 +59,12 @@ class _ComapsCommunityMapState extends State<ComapsCommunityMap> {
             'В сборке отсутствует ${asset.split('/').last}.',
           );
         }
-        final path = await agus.extractMap(asset);
-        if (await File(path).length() != bytes) {
-          throw const FormatException(
-            'Офлайн-карта неполная. Требуется чистая установка тестовой сборки.',
-          );
-        }
+        final path = await extractComapsAsset(
+          asset: asset,
+          bytes: bytes,
+          filesDirectory: filesDirectory,
+          extract: agus.extractMap,
+        );
         if (!mounted) return;
         final rc = agus.registerSingleMapWithVersion(path, 260106);
         // 1 is the engine's no-op for the same already-registered version.
