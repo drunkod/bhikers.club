@@ -57,6 +57,7 @@ class CommunityMapShell extends StatefulWidget {
     this.onDrawRoute,
     this.notice,
     this.onRetry,
+    this.noticeActionLabel = 'Повторить',
   });
 
   final Widget map;
@@ -73,6 +74,7 @@ class CommunityMapShell extends StatefulWidget {
   /// Optional localized offline/empty/error message. Never conceals all tiles.
   final String? notice;
   final VoidCallback? onRetry;
+  final String noticeActionLabel;
 
   @override
   State<CommunityMapShell> createState() => _CommunityMapShellState();
@@ -269,7 +271,7 @@ class _CommunityMapShellState extends State<CommunityMapShell> {
                             if (widget.onRetry != null)
                               TextButton(
                                 onPressed: widget.onRetry,
-                                child: const Text('Повторить'),
+                                child: Text(widget.noticeActionLabel),
                               ),
                           ],
                         ),

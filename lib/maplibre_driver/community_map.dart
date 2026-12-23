@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/services.dart';
 import 'package:maplibre/maplibre.dart' as ml;
 import 'package:path_provider/path_provider.dart';
@@ -11,6 +12,7 @@ import '../community_map/community_map_dialogs.dart';
 import '../community_map/community_fixture_timeline.dart';
 import '../community_map/community_reference_frame.dart';
 import 'style.dart';
+import 'startup_policy.dart';
 
 const _parityScene = String.fromEnvironment('BHIKERS_MAP_SCENE');
 const _realArchive = 'assets/map_parity/basemap/chelyabinsk-central.pmtiles';
@@ -40,6 +42,7 @@ class _CommunityMapState extends State<MapLibreCommunityMap> {
       drawing = false,
       own = true;
   bool ready = false, realOffline = false;
+  bool focusRegionalAfterStyle = false;
   bool loading = false, sceneEmpty = false, fixtureFailureRetried = false;
   String? offlineUrl, spriteUrl, glyphUrl, error;
   String accentColor = '#21835e';
@@ -82,10 +85,13 @@ class _CommunityMapState extends State<MapLibreCommunityMap> {
       final blob = await rootBundle.load(
         useRealArchive ? _realArchive : _syntheticArchive,
       );
-      await file.writeAsBytes(
-        blob.buffer.asUint8List(blob.offsetInBytes, blob.lengthInBytes),
-        flush: true,
+      final archiveBytes = blob.buffer.asUint8List(
+        blob.offsetInBytes, blob.lengthInBytes,
       );
+      if (useRealArchive && !isBundledRegionalMap(archiveBytes)) {
+        throw const FormatException('Локальная карта Челябинска повреждена');
+      }
+      await file.writeAsBytes(archiveBytes, flush: true);
       if (!mounted) return;
       realOffline = useRealArchive;
       offlineUrl = 'pmtiles://${file.uri}';
@@ -117,11 +123,17 @@ class _CommunityMapState extends State<MapLibreCommunityMap> {
               .toSet();
       names = cfg['names'] != false;
       accented = cfg['cycle'] == true;
-      offline = _parityScene.isEmpty
-          ? cfg['offline'] == true
-          : scene.dataState == 'offlineCached';
+      final initial = initialMapView(
+        labCandidate: !kReleaseMode,
+        hasRealArchive: realOffline,
+        parityScene: _parityScene,
+        sceneState: scene.dataState,
+        savedOffline: cfg['offline'] is bool ? cfg['offline'] as bool : null,
+        fixtureZoom: scene.leafletZoom.toDouble() - 1,
+      );
+      offline = initial.offline;
       own = cfg['own'] != false;
-      zoom = scene.leafletZoom.toDouble() - 1;
+      zoom = initial.zoom;
       drawings = (cfg['drawings'] as List? ?? []).whereType<J>().toList();
       if (_parityScene == 'personal')
         drawings = loaded
@@ -346,6 +358,20 @@ class _CommunityMapState extends State<MapLibreCommunityMap> {
     _render(save: result != null);
   }
 
+  // This is a deliberate user choice, never a silent rewrite of online mode.
+  void _selectOffline(bool value) {
+    if (offline == value) return;
+    offline = value;
+    focusRegionalAfterStyle = value && realOffline && _parityScene.isEmpty;
+    _render(save: true);
+  }
+
+  /// Pinned MapLibre 0.3.1 has no public tile/source error event. Offer the
+  /// local map while online without falsely treating style-loaded as tiles OK.
+  bool get _offerLocal =>
+      !kReleaseMode && _parityScene.isEmpty && realOffline && !offline &&
+      !drawing && !sceneEmpty && error == null;
+
   Future<void> _settings() => showModalBottomSheet<void>(
     context: context,
     builder: (ctx) => SafeArea(
@@ -404,7 +430,10 @@ class _CommunityMapState extends State<MapLibreCommunityMap> {
                       : 'Синтетический тестовый фрагмент',
                 ),
                 value: offline,
-                onChanged: (v) => toggle(() => offline = v),
+                onChanged: (v) {
+                  _selectOffline(v);
+                  refresh(() {});
+                },
               ),
               ListTile(
                 title: const Text('Другие инструменты Bhikers'),
@@ -473,7 +502,10 @@ class _CommunityMapState extends State<MapLibreCommunityMap> {
                 },
                 onRetry: error != null && !loading
                     ? () => _load(retry: true)
+                    : _offerLocal
+                    ? () => _selectOffline(true)
                     : null,
+                noticeActionLabel: _offerLocal ? 'Локальная карта' : 'Повторить',
                 notice:
                     error ??
                     (sceneEmpty ? 'Пока нет событий' : null) ??
@@ -481,8 +513,10 @@ class _CommunityMapState extends State<MapLibreCommunityMap> {
                         ? 'Нажимайте на карту: точек ${draft.length}'
                         : offline
                         ? realOffline
-                              ? 'Офлайн: центр Челябинска · OSM'
+                              ? 'Офлайн: центр Челябинска · OSM · вне зоны данных нет'
                               : 'Офлайн: синтетический фрагмент Челябинска'
+                        : _offerLocal
+                        ? 'Онлайн-карта · при недоступности откройте локальный центр'
                         : null),
                 map: ml.MapLibreMap(
                   options: ml.MapOptions(
@@ -498,6 +532,18 @@ class _CommunityMapState extends State<MapLibreCommunityMap> {
                   },
                   onStyleLoaded: (_) {
                     ready = true;
+                    if (focusRegionalAfterStyle && offline && realOffline) {
+                      focusRegionalAfterStyle = false;
+                      controller?.moveCamera(
+                        center: ml.Geographic(
+                          lon: data.centerLonLat[0],
+                          lat: data.centerLonLat[1],
+                        ),
+                        zoom: regionalMapZoom,
+                      ).catchError((Object error) {
+                        debugPrint('Regional camera move failed: $error');
+                      });
+                    }
                   },
                   onEvent: _tap,
                   children: [
