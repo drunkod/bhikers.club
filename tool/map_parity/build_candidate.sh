@@ -54,11 +54,11 @@ if [[ "$engine" == comaps ]]; then
   "$aapt" dump badging "$dst" > "$out/comaps-badging.txt"
   grep -q "^package: name='club.bhikers.comapscandidate'" "$out/comaps-badging.txt"
 fi
-python3 - "$dst" "$sha" "$engine" "$mode" <<'PY'
+python3 - "$dst" "$sha" "$engine" "$mode" "${stage:-}" <<'PY'
 from pathlib import Path
 import hashlib, json, sys, zipfile
 from urllib.parse import quote
-path, sha, engine, mode = Path(sys.argv[1]), *sys.argv[2:]
+path, sha, engine, mode, stage = Path(sys.argv[1]), *sys.argv[2:]
 with zipfile.ZipFile(path) as apk:
     names=apk.namelist()
     assert 'AndroidManifest.xml' in names and 'classes.dex' in names
@@ -67,6 +67,14 @@ with zipfile.ZipFile(path) as apk:
         region=quote('assets/flutter_assets/assets/comaps_parity/Russia_Chelyabinsk Oblast.mwm', safe='/')
         assert region in names and apk.getinfo(region).file_size == 83387864
         assert 'assets/flutter_assets/assets/comaps_data/fonts/unicode_blocks.txt' in names
+        expected=json.loads((Path(stage)/'READY.json').read_text())['atlas_files']
+        assert len(expected) == 24
+        for density in ('mdpi','hdpi','xhdpi','xxhdpi','xxxhdpi','6plus'):
+            for theme in ('light','dark'):
+                for ext in ('sdf','png'):
+                    atlas=f'assets/flutter_assets/assets/comaps_data/symbols/{density}/{theme}/symbols.{ext}'
+                    assert atlas in names and apk.getinfo(atlas).file_size > 0, atlas
+                    assert hashlib.sha256(apk.read(atlas)).hexdigest() == expected[f'symbols/{density}/{theme}/symbols.{ext}'], atlas
     assert any(n.startswith('lib/arm64-v8a/') and n.endswith('.so') for n in names)
     assert 'assets/flutter_assets/assets/map_parity/data/scenes.json' in names
 with path.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
